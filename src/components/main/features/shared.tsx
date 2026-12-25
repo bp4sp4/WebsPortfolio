@@ -34,7 +34,7 @@ export function useAutoplay(ref: RefObject<HTMLElement | null>, tick: () => void
     };
     const hover = (e: globalThis.PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      const on = e.type === "pointerover" && !!(e.target as Element).closest("button:not(:disabled), input, svg");
+      const on = e.type === "pointerover" && !!(e.target as Element).closest("button:not(:disabled), input, textarea, svg");
       window.clearTimeout(back);
       if (on === over) return;
       // 버튼 사이를 지날 때 깜빡이지 않도록 다시 움직이는 쪽만 조금 늦춘다
