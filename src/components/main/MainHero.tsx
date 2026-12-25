@@ -152,7 +152,7 @@ export default function MainHero() {
 
   return (
     <header id="top" ref={rootRef} className={s.hero}>
-      <h1 className={s.sr}>1년 만에 서비스 {PILE.length}개를 출시한 프론트엔드 개발자 박상훈</h1>
+      <h1 className={s.sr}>1년 만에 서비스 {PILE.length}개를 출시한 웹 개발자 박상훈</h1>
 
       <div className={s.hero_text} aria-hidden="true">
         <p className={s.hero_big}>
@@ -199,7 +199,7 @@ export default function MainHero() {
 
       <div className={s.hero_foot}>
         <p className={s.me}>
-          프론트엔드 개발자 <b>박상훈</b>
+          웹 개발자 <b>박상훈</b>
         </p>
         <p data-end className={s.stores}>
           <span>화면 속 앱</span>

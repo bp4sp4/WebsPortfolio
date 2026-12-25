@@ -5,68 +5,37 @@
 .foot a { border-bottom: 1px solid transparent; }
 .foot a:hover { border-color: currentColor; }
 
-/* ---------- A. 한 번에 되는 버튼 ---------- */
-.once { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--bg); color: var(--ink); }
-.once_a { height: 100%; display: flex; flex-direction: column; }
-.once_text { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 60px var(--pad) 0; font-size: min(11.6vw, 26vh); font-weight: 800; line-height: 1.16; letter-spacing: -0.065em; white-space: nowrap; }
-.once_text > span:first-child { display: flex; align-items: center; gap: 0.2em; }
-.once_btn { display: grid !important; place-items: center; height: 0.86em; padding: 0 0.42em !important; border-radius: 99px !important; background: #fff !important; box-shadow: 0 0.03em 0.12em rgb(19 19 21 / 0.18); transition: background 0.3s, scale 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-.once_btn > span { font-size: 0.5em; font-weight: 700; line-height: 1; letter-spacing: -0.05em; }
-.once_btn:hover { background: var(--ink) !important; color: #fff !important; scale: 1.05; }
-.once_btn:active { scale: 0.94; }
-
-.once_b { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad); background: var(--ink); color: #fff; --focus: #fff; clip-path: circle(0 at 50% 50%); }
-.once_msg { font-size: clamp(22px, 2.5vw, 42px); font-weight: 700; letter-spacing: -0.045em; }
-.once_mail { width: max-content; max-width: 100%; font-size: min(9.8vw, 24vh); font-weight: 800; line-height: 1.25; letter-spacing: -0.06em; white-space: nowrap; }
-.once_acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(24px, 5vh, 52px); font-size: 19px; font-weight: 600; }
-.once_acts > * { padding: 18px 34px !important; border: 1.5px solid rgb(255 255 255 / 0.45) !important; border-radius: 99px !important; transition: background 0.25s, color 0.25s; }
-.once_acts > :first-child, .once_acts > *:hover { background: #fff !important; color: var(--ink) !important; border-color: #fff !important; }
-.once_acts > :first-child:hover { background: var(--soft) !important; }
-
-/* ---------- B. 빈칸 채우기 ---------- */
-.blank { --focus: #fff; min-height: 100svh; display: flex; flex-direction: column; background: var(--ink); color: #fff; }
-.blank_in { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--pad) 60px; }
-.blank_text { font-size: clamp(33px, 6.2vw, 104px); font-weight: 700; line-height: 1.42; letter-spacing: -0.055em; }
-.nb { white-space: nowrap; }
-.blank_text input { font: inherit; letter-spacing: inherit; color: var(--soft); background: none; border: 0; border-bottom: 0.06em solid var(--soft); border-radius: 0; outline: 0; padding: 0 0.06em; margin: 0 0.04em; width: var(--w); height: 1.22em; max-width: 78vw; transition: background 0.2s; }
-@supports (field-sizing: content) {
-    .blank_text input { width: auto; field-sizing: content; }
-}
-.blank_text input::placeholder { color: rgb(255 255 255 / 0.32); opacity: 1; }
-.blank_text input:hover, .blank_text input:focus { background: rgb(221 227 235 / 0.14); }
-.blank_text em { font-style: normal; color: var(--soft); }
-.blank_row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; margin-top: clamp(36px, 7vh, 72px); }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; font-size: 18px; }
-.chips label { position: relative; padding: 14px 26px; border: 1.5px solid rgb(255 255 255 / 0.35); border-radius: 99px; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-.chips label:hover { border-color: #fff; }
-.chips .chip_on { background: #fff; color: var(--ink); border-color: #fff; }
-.chips input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.chips label:has(:focus-visible) { outline: 3px solid var(--soft); outline-offset: 4px; }
-.send { padding: 22px 40px; border-radius: 99px !important; background: var(--soft); color: var(--ink) !important; font-size: 21px; font-weight: 700; transition: background 0.25s; }
-.send:hover { background: #fff; }
-
-/* ---------- C. 초대형 주소 ---------- */
-.type { min-height: 100svh; display: flex; flex-direction: column; background: var(--soft); color: var(--ink); overflow: hidden; }
-.type_top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: clamp(90px, 13vh, 130px) var(--pad) 0; font-size: clamp(20px, 2vw, 32px); font-weight: 600; letter-spacing: -0.04em; }
-.type_top span { font-weight: 500; }
-.type_mail { flex: 1; display: flex !important; flex-direction: column; justify-content: center; width: 100%; padding: 5vh calc(var(--pad) - 1vw) !important; text-align: left; font-size: min(19.6vw, 38vh) !important; font-weight: 800 !important; line-height: 0.98 !important; letter-spacing: -0.065em !important; white-space: nowrap; }
-.type_mail > span { display: block; }
-.type_mail > span + span { font-size: 0.86em; }
-.type_mail span > span { display: inline-block; }
-.type_mail i { display: inline-block; font-style: normal; transform-origin: 50% 82%; }
+/* ---------- 이름 일곱 글자가 프로젝트를 들여다보는 창이 된다 ---------- */
+.name { --focus: #fff; --tall: 1.62; min-height: 100svh; display: flex; flex-direction: column; background: var(--ink); color: #fff; overflow: hidden; }
+.name_top { padding: clamp(70px, 11vh, 120px) calc(var(--pad) + 70px) 0 var(--pad); font-size: clamp(16px, 1.4vw, 23px); line-height: 1.5; letter-spacing: -0.03em; color: rgb(255 255 255 / 0.76); }
+.name_top b { display: block; font-size: clamp(28px, 3vw, 50px); font-weight: 700; line-height: 1.3; letter-spacing: -0.05em; color: #fff; }
+.letters { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 4vh var(--pad); font-size: min(18.2vw, 40vh); }
+.letters a { display: block; overflow: hidden; height: calc(0.75em * var(--tall)); border-radius: 0 !important; }
+.letters a > span { display: block; height: 100%; }
+/* 글자를 세로로 늘인 만큼 배경 화면은 미리 눌러 두어 찌그러지지 않게 한다 */
+.letters b { display: block; height: 0.75em; padding: 0 0.01em; font-weight: 900; line-height: 0.75em; letter-spacing: 0; color: transparent; background-color: #fff; background-size: 1.08em calc(1.8em / var(--tall)); -webkit-background-clip: text; background-clip: text; transform: scaleY(var(--tall)); transform-origin: 0 0; animation: pan 9s ease-in-out var(--d) infinite alternate; opacity: 0.66; transition: opacity 0.5s; }
+.letters a[data-on] b { opacity: 1; }
+@keyframes pan { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+.mail { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; width: fit-content; padding: 0 var(--pad) clamp(28px, 5vh, 56px) !important; text-align: left; }
+.mail strong { font-size: clamp(26px, 3.6vw, 60px); font-weight: 700; line-height: 1.3; letter-spacing: -0.045em; background: linear-gradient(#fff, #fff) 0 94% / 100% 2px no-repeat; transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.mail:hover strong { background-size: 0 2px; background-position: 100% 94%; }
+.mail span { font-size: 18px; color: rgb(255 255 255 / 0.72); }
 
 @media (max-width: 900px) {
     .foot { font-size: 15px; }
-    .once_text { font-size: min(15.4vw, 15vh); line-height: 1.22; padding-top: 0; }
-    .once_text > span:first-child { display: contents; }
-    .once_mag { order: 3; width: max-content; margin-top: 0.42em; }
-    .once_btn { height: 1.3em; padding: 0 0.62em !important; }
-    .once_btn > span { font-size: 0.72em; }
-    .once_acts { font-size: 17px; gap: 10px; }
-    .once_acts > * { padding: 15px 24px !important; }
-    .blank_text { font-size: clamp(33px, 9.6vw, 66px); }
-    .send { width: 100%; text-align: center; }
-    .chips label { padding: 12px 20px; font-size: 17px; }
-    .type_mail { font-size: min(25vw, 24vh) !important; }
-    .type_mail > span + span { font-size: 0.68em; }
+    .name { --tall: 2.3; }
+    .letters { display: grid; grid-template-columns: repeat(4, auto); align-content: center; gap: 3.4vw 0; font-size: min(26.4vw, 15.5vh); }
+    .mail strong { font-size: min(7.6vw, 44px); }
+    .mail { flex-direction: column; }
+    .mail span { font-size: 16px; }
+}
+
+@media (max-width: 900px) and (max-height: 700px) {
+    .name { --tall: 1.9; }
+    .letters { padding-block: 14px; }
+    .mail { padding-bottom: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .letters b { animation: none; opacity: 1; background-position: 50% 30%; }
 }

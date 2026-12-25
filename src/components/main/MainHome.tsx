@@ -6,9 +6,9 @@ import MainIntro from "./MainIntro";
 import MainWork from "./MainWork";
 import MainFeatures from "./MainFeatures";
 import MainCareer from "./MainCareer";
-import ContactType from "./contact/ContactType";
+import ContactName from "./contact/ContactName";
 
-/** 메인 화면. 쌓이는 서비스 화면 → 문장 하나로 된 소개 → 눕혀 있다가 일어서는 프로젝트 화면 → 크게 잘라낸 기능 화면 순서로 이어진다 */
+/** 메인 화면. 쌓이는 서비스 화면 → 문장 하나로 된 소개 → 눕혀 있다가 일어서는 프로젝트 화면 → 크게 잘라낸 기능 화면 → 이름 글자에 비치는 프로젝트 순서로 이어진다 */
 export default function MainHome() {
   return (
     <main className={s.main}>
@@ -19,7 +19,7 @@ export default function MainHome() {
       <MainWork />
       <MainFeatures />
       <MainCareer />
-      <ContactType id="contact" />
+      <ContactName id="contact" />
     </main>
   );
 }
