@@ -48,6 +48,7 @@
 .links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .link { border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
 .link:hover { border-color: transparent; }
+.locked { color: var(--sub); }
 
 .cover { background: var(--tint, var(--bg)); padding: clamp(24px, 6vw, 96px) var(--pad) 0; overflow: hidden; }
 .cover > div { overflow: hidden; border-radius: 14px 14px 0 0; box-shadow: 0 24px 70px rgb(19 19 21 / 0.18); }

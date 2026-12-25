@@ -25,6 +25,8 @@ export type Brief = {
   intro: string;
   team: string;
   stack: string;
+  /** 회사 저장소라 GitHub 링크 대신 비공개 안내를 보여줄 때 */
+  companyRepo?: true;
   numbers?: { value: string; label: string }[];
   scenes: Scene[];
   /** 화면 없이 이름만 적는 나머지 기능 */
@@ -87,6 +89,7 @@ export const briefs: Record<string, Brief> = {
     intro: "상담, 매출, 정산, 계약을 한 화면에서 끝내는 사내 ERP입니다. 한 사업부에서 시작해 지금은 다섯 사업부가 매일 씁니다.",
     team: "첫 5개월 1인 개발 · 이후 2인",
     stack: "Next.js, TypeScript, Supabase, Claude",
+    companyRepo: true,
     numbers: [
       { value: "5개", label: "매일 쓰는 사업부" },
       { value: "5개월", label: "기획부터 배포까지 혼자 개발" },
@@ -212,6 +215,7 @@ export const briefs: Record<string, Brief> = {
     intro: "수강신청부터 강의, 시험, 자격증 발급까지 이어지는 온라인 교육 서비스입니다. 공개 사이트와 강의실, 관리자 화면을 혼자 개발했습니다.",
     team: "개발 100%",
     stack: "Next.js, Supabase, Cloudflare, AWS S3",
+    companyRepo: true,
     scenes: [
       {
         title: "영상과 진도를 한 화면에",

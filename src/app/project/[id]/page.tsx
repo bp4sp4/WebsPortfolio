@@ -151,13 +151,14 @@ export default function ProjectDetailPage() {
           </h1>
           <div className={s.lead}>
             <p data-first>{meta.headline}</p>
-            {links.length > 0 && (
+            {(links.length > 0 || brief.companyRepo) && (
               <p data-first className={s.links}>
                 {links.map((l) => (
                   <a key={l.name} href={l.href} target="_blank" rel="noreferrer" className={s.link} data-stuckpoint-label={`${data.title} · ${l.name}`}>
                     {l.name} <span aria-hidden="true">↗</span>
                   </a>
                 ))}
+                {brief.companyRepo && <span className={s.locked}>회사 코드라 공개가 어려운 점 양해 부탁드립니다</span>}
               </p>
             )}
           </div>
