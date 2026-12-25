@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "shots": "node scripts/shot-sizes.mjs",
+    "backup": "node scripts/backup.mjs save",
+    "backup:list": "node scripts/backup.mjs list",
+    "restore": "node scripts/backup.mjs restore"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

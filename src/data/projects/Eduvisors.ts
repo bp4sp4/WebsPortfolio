@@ -11,12 +11,12 @@ export const project: ProjectEntry = {
   description:
     "교육 전문가·GA 모집을 위한 리크루팅 사이트입니다. 50% 수익 구조를 비교 콘텐츠로 전달하고, 소개서 자동 발송·열람 추적, Slack 즉시 알림, 팝업 관리 어드민까지 리드 접수 뒤의 운영 흐름을 함께 구축했습니다.",
   tags: ["Next.js 15", "TypeScript", "Supabase", "Slack Webhook", "Tailwind CSS 4"],
-  gifImage: "/detail__main/page3imgs/eduvisor_main.png",
+  gifImage: "/detail__main/page3imgs/site_e_home.webp",
   github: "https://github.com/bp4sp4/korhrdbusiness",
   demo: "https://www.eduvisor.kr/",
   detail: {
     period: "2026. 07. 01 ~ 2026. 07. 09",
-    mainImage: "/detail__main/page3imgs/eduvisor_main.png",
+    mainImage: "/detail__main/page3imgs/site_e_home.webp",
     images: [
       "/detail__main/page3imgs/eduvisor_main.png",
       "/detail__main/page3imgs/edu_concern.png",

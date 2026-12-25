@@ -17,6 +17,8 @@ export type ProjectDetail = {
     github: string;
     demo: string;
     figma?: string;
+    /** 앱 프로젝트: 구글 플레이 주소 (demo 에는 앱스토어 주소를 넣는다) */
+    playStore?: string;
   };
   goals: {
     icon: string;
@@ -76,6 +78,8 @@ export type ProjectEntry = {
   github: string;
   demo: string;
   figma?: string;
+  /** 모바일 앱이면 true. 상세 대표 이미지에 브라우저 틀을 씌우지 않고, 링크를 스토어로 표시한다 */
+  app?: boolean;
   /** 홈 프로젝트 화면 위에 띄우는 짧은 역할 배지 (예: "1인 개발 · 운영 중") */
   badge?: string;
   /** 홈 프로젝트 화면 뒤 배경색 (프로젝트 브랜드 톤의 연한 색) */
@@ -109,6 +113,8 @@ export type ProjectDetailType = {
     github: string;
     demo: string;
     figma?: string;
+    /** 앱 프로젝트: 구글 플레이 주소 (demo 에는 앱스토어 주소를 넣는다) */
+    playStore?: string;
   };
   goals: {
     icon: string;

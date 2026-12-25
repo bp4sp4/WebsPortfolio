@@ -1,0 +1,200 @@
+/* ============================================================
+   MAIN — 화면이 쌓이는 첫 화면 · 큰 글자 (프로젝트는 work.module.css)
+   이전 메인 스타일은 home.module.css 에 그대로 있다
+   ============================================================ */
+
+.main {
+    --field: #131315;
+    --bg: #f1f2f4;
+    --ink: #131315;
+    --sub: #5c5c64;
+    --line: #dcdce1;
+    --soft: #dde3eb;
+    --pad: clamp(20px, 6.4vw, 104px);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    background: #fff;
+    color: var(--ink);
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+.main a { color: inherit; text-decoration: none; }
+.main button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.main :is(a, button):focus-visible { outline: 3px solid var(--focus, #131315); outline-offset: 4px; border-radius: 4px; }
+.main ::selection { background: var(--soft); color: var(--ink); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.h2 {
+    font-size: clamp(30px, 3.4vw, 50px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+}
+
+/* ---------- 동그란 버튼 ---------- */
+
+/* ---------- 메뉴 ---------- */
+.nav {
+    position: absolute;
+    z-index: 5;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px var(--pad);
+    color: var(--ink);
+    font-size: 17px;
+}
+/* 두 줄의 너비를 맞춘 이름표 */
+.nav_name { display: grid; line-height: 1; text-transform: uppercase; white-space: nowrap; font-stretch: 125%; }
+.nav_name b { font-size: 25px; font-weight: 800; letter-spacing: -0.03em; }
+.nav_name span { margin-top: 5px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.107em; margin-right: -0.107em; }
+.nav_links { display: flex; gap: 34px; }
+.nav_links a { position: relative; padding: 6px 0; }
+.nav_links a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease);
+}
+.nav_links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.burger { position: fixed; z-index: 30; top: 22px; right: clamp(16px, 2.4vw, 36px); transform: scale(0); visibility: hidden; transition: transform 0.45s var(--ease), visibility 0s 0.45s; }
+.burger_on { transform: none; visibility: visible; transition: transform 0.45s var(--ease), visibility 0s; }
+.burger button { display: grid; place-content: center; gap: 7px; width: 68px; height: 68px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28); transition: background 0.3s; }
+.burger button:focus-visible { border-radius: 50%; }
+.burger button:hover, .burger .burger_open { background: var(--soft); }
+.burger i { display: block; width: 24px; height: 2px; background: #fff; transition: transform 0.4s var(--ease), background 0.3s; }
+.burger button:hover i, .burger .burger_open i { background: var(--ink); }
+.burger_open i:first-child { transform: translateY(4.5px) rotate(45deg); }
+.burger_open i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+.veil { position: fixed; z-index: 20; inset: 0; background: rgb(19 19 21 / 0.5); opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.veil_on { opacity: 1; pointer-events: auto; }
+.menu {
+    position: fixed;
+    z-index: 25;
+    inset: 0 0 0 auto;
+    width: min(520px, 100vw);
+    padding: 120px clamp(28px, 5vw, 72px) 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--field);
+    color: #fff;
+    overflow-y: auto;
+    transform: translateX(101%);
+    visibility: hidden;
+    transition: transform 0.65s var(--ease), visibility 0s 0.65s;
+}
+.menu_on { transform: none; visibility: visible; transition: transform 0.65s var(--ease), visibility 0s; }
+.menu_link { font-size: clamp(38px, 4vw, 52px); font-weight: 500; line-height: 1.45; letter-spacing: -0.045em; width: max-content; transition: transform 0.35s var(--ease), color 0.35s; }
+.menu_link:hover { transform: translateX(12px); color: var(--soft); }
+.menu_foot { margin-top: auto; padding-top: 32px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 16px; }
+.menu_foot a:hover { color: var(--soft); }
+
+/* ---------- 첫 화면 ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; max-height: 1300px; overflow: hidden; background: var(--bg); color: var(--ink); }
+.hero_text { position: absolute; z-index: 1; left: var(--pad); top: 50%; transform: translateY(-52%); }
+.hero_big { margin-left: -0.05em; font-size: min(12.4vw, 28vh); font-weight: 800; line-height: 1.12; letter-spacing: -0.07em; white-space: nowrap; }
+.hero_big > span { display: flex; }
+.digit { display: block; height: 1.12em; overflow: hidden; padding-right: 0.07em; margin: 0 -0.06em 0 -0.03em; font-style: normal; }
+.digit > i { display: block; font-style: normal; font-variant-numeric: tabular-nums; }
+.digit b { display: block; height: 1.12em; font-weight: inherit; }
+.hero_now { display: grid; margin-top: 0.7em; font-size: clamp(22px, 2.3vw, 38px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.35; }
+.hero_now > span { grid-area: 1 / 1; }
+.hero_now > [data-name] { visibility: hidden; color: var(--sub); }
+
+/* 쌓이는 화면들. 자리는 --l --t --r 로만 정하고 움직임은 GSAP 가 맡는다 */
+.pile { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.card { position: absolute; left: var(--l); top: var(--t); width: var(--w, 30vw); }
+.card a { position: relative; display: block; aspect-ratio: 16 / 9.4; overflow: hidden; rotate: var(--r); border-radius: 12px !important; background: #fff; box-shadow: 0 1px 0 rgb(19 19 21 / 0.08), 0 18px 44px rgb(19 19 21 / 0.2); pointer-events: auto; transition: scale 0.5s var(--ease), rotate 0.5s var(--ease); }
+.card img { object-fit: cover; object-position: top; }
+.card:hover, .card:focus-within { z-index: 5; }
+.card a:hover { scale: 1.07; rotate: 0deg; }
+.card_1 { --l: 52%; --t: 13%; --r: -7deg; }
+.card_2 { --l: 71%; --t: 11%; --r: 5deg; }
+.card_3 { --l: 76%; --t: 38%; --r: -4deg; }
+.card_4 { --l: 49.5%; --t: 40%; --r: 4deg; }
+.card_5 { --l: 74%; --t: 66%; --r: 6deg; }
+.card_6 { --l: 51%; --t: 69%; --r: -5deg; }
+.card_7 { --l: 66%; --t: 17%; --r: 5deg; --w: min(19.5vw, 33vh); }
+.card_7 a { box-sizing: content-box; aspect-ratio: 390 / 892; border: min(0.65vw, 9px) solid var(--ink); border-radius: min(3.4vw, 5.6vh) !important; box-shadow: 0 34px 80px rgb(19 19 21 / 0.36); }
+@media (prefers-reduced-motion: no-preference) {
+    .card, .hero [data-end] { visibility: hidden; }
+}
+
+.hero_foot { position: absolute; z-index: 1; left: var(--pad); bottom: clamp(24px, 4.6vh, 48px); display: flex; align-items: baseline; gap: 36px; }
+.me { font-size: clamp(21px, 2vw, 32px); font-weight: 500; letter-spacing: -0.04em; }
+.me b { font-weight: 800; }
+.stores { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; font-size: 17px; }
+.store { border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+.store:hover { border-color: transparent; }
+/* 좁은 PC 창에서는 링크가 쌓인 화면 밑으로 들어가므로 두 줄로 */
+@media (min-width: 901px) and (max-width: 1439px) {
+    .hero_foot { flex-direction: column; gap: 4px; }
+}
+
+/* ---------- 소개 ---------- */
+.intro { padding: clamp(120px, 21vh, 230px) var(--pad) clamp(110px, 18vh, 200px); font-size: clamp(28px, 4.2vw, 74px); font-weight: 700; line-height: 1.38; letter-spacing: -0.055em; }
+.intro p + p { margin-top: 0.62em; }
+.intro_pic { position: relative; display: inline-block; vertical-align: -0.14em; width: 1.9em; height: 0.92em; margin: 0 0.12em; overflow: hidden; border-radius: 0.2em; background: var(--bg); box-shadow: inset 0 0 0 1px rgb(19 19 21 / 0.1); }
+.intro_pic img { object-fit: cover; }
+
+/* ---------- 경력 · 기술 ---------- */
+.career { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(56px, 8vw, 140px); padding: clamp(60px, 9vh, 100px) var(--pad) clamp(110px, 17vh, 190px); }
+.jobs, .stack { margin-top: 32px; list-style: none; }
+.jobs li, .stack > div { padding: 20px 0; border-top: 1px solid var(--line); }
+.jobs li { display: grid; grid-template-columns: 178px minmax(0, 1fr); column-gap: 20px; }
+.jobs span { grid-row: span 2; font-size: 15.5px; line-height: 1.9; color: var(--sub); font-variant-numeric: tabular-nums; }
+.jobs b { font-size: 19px; font-weight: 600; }
+.jobs p { font-size: 16px; color: var(--sub); }
+.stack dt { font-size: 19px; font-weight: 600; }
+.stack dd { margin-top: 2px; font-size: 16px; color: var(--sub); }
+
+/* ---------- 태블릿 · 모바일 ---------- */
+@media (max-width: 900px) {
+    .nav { padding: 20px var(--pad); }
+    .nav_links { display: none; }
+    .burger { top: 12px; right: 14px; transform: none; visibility: visible; }
+    .burger button { width: 54px; height: 54px; }
+
+    /* 문장 → 쌓이는 화면을 위에서 아래로 */
+    .hero { --pile-top: calc(82px + min(23vw, 17vh) * 2.24 + 62px); --pile-h: calc(max(100svh, 760px) - var(--pile-top) - 92px); min-height: 760px; }
+    .hero_text { top: 82px; transform: none; }
+    .hero_big { font-size: min(23vw, 17vh); }
+    .hero_now { margin-top: 8px; font-size: 21px; }
+    .pile { top: var(--pile-top); bottom: 92px; }
+    .card { width: var(--w, min(56vw, var(--pile-h) * 0.68)); }
+    .card a { border-radius: 8px !important; box-shadow: 0 10px 26px rgb(19 19 21 / 0.18); }
+    .card_1 { --l: -9%; --t: 0%; }
+    .card_2 { --l: 50%; --t: -1%; }
+    .card_3 { --l: 56%; --t: 31%; }
+    .card_4 { --l: -14%; --t: 34%; }
+    .card_5 { --l: 51%; --t: 60%; }
+    .card_6 { --l: -8%; --t: 62%; }
+    .card_7 { --w: min(45vw, 20vh, var(--pile-h) * 0.41); --l: calc(50% - var(--w) / 2); --t: 3%; }
+    .card_7 a { border-width: 6px; border-radius: 30px !important; }
+    .hero_foot { left: 0; right: 0; bottom: 0; padding: 0 var(--pad) 18px; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; }
+    .me { font-size: 21px; }
+    .stores { gap: 6px 14px; font-size: 15.5px; }
+
+    .career { grid-template-columns: minmax(0, 1fr); }
+
+
+
+    .jobs li, .jobs span { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main *, .main *::before, .main *::after { transition-duration: 0.01ms !important; }
+}

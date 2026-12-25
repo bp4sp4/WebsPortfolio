@@ -1,27 +1,7 @@
-import HashScroll from '@/components/HashScroll';
-import HomeNav from '@/components/home/HomeNav';
-import HomeHero from '@/components/home/HomeHero';
-import HomeIntro from '@/components/home/HomeIntro';
-import HomeProjects from '@/components/home/HomeProjects';
-import HomeCareer from '@/components/home/HomeCareer';
-import HomeSkills from '@/components/home/HomeSkills';
-import HomeProblems from '@/components/home/HomeProblems';
-import HomeContact from '@/components/home/HomeContact';
-import s from '@/styles/home.module.css';
+import MainHome from '@/components/main/MainHome';
 
-// 토스(toss.im) 스타일 라이트 테마 홈
+// 이전(토스 스타일) 메인으로 되돌리려면 아래 한 줄로 바꾸면 된다:
+//   import MainHome from '@/components/home/OldHome';
 export default function Home() {
-  return (
-    <main className={s.home}>
-      <HashScroll />
-      <HomeNav />
-      <HomeHero />
-      <HomeIntro />
-      <HomeProjects />
-      <HomeProblems />
-      <HomeCareer />
-      <HomeSkills />
-      <HomeContact />
-    </main>
-  );
+  return <MainHome />;
 }

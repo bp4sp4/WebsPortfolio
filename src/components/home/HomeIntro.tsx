@@ -16,7 +16,8 @@ const FACTS = [
 ];
 
 /**
- * 소개 문장. 단어가 스크롤에 맞춰 흐림 → 선명으로 켜진다 (toss.im "누구나 금융" 패턴).
+ * 소개 문장. 화면에 들어오면 단어가 차례로 흐림 → 선명으로 켜진다.
+ * 스크롤 위치에 묶지 않고(scrub X) 한 번 재생하므로, 중간에 스크롤을 멈춰도 글이 흐린 채로 남지 않는다.
  * 단어 사이에는 실제 공백을 남겨 복사·스크린리더에서도 문장이 이어진다.
  */
 export default function HomeIntro() {
@@ -32,9 +33,10 @@ export default function HomeIntro() {
         {
           opacity: 1,
           filter: "blur(0px)",
-          ease: "none",
-          stagger: 0.1,
-          scrollTrigger: { trigger: "[data-statement]", start: "top 82%", end: "bottom 50%", scrub: true },
+          duration: 0.5,
+          ease: "power2.out",
+          stagger: 0.035,
+          scrollTrigger: { trigger: "[data-statement]", start: "top 80%", once: true },
         }
       );
     },

@@ -84,9 +84,9 @@ export default function HomeHero() {
           <div data-copy className={s.hero_copy}>
             <div className={s.hero_label}>박상훈 · 프론트엔드 개발자</div>
             <h1 className={s.hero_title}>
-              사용자가 막히는 순간을
-              <br />
-              먼저 찾아 고칩니다
+              {/* 데스크톱: 2줄 / 모바일: "순간을"만 혼자 떨어지지 않게 3줄로 끊는다 */}
+              사용자가 막히는<br className={s.br_m} /> 순간을<br className={s.br_d} /> 먼저<br className={s.br_m} /> 찾아
+              고칩니다
             </h1>
           </div>
 
@@ -98,7 +98,7 @@ export default function HomeHero() {
             <h2 className={s.hero_title}>
               설계부터 운영까지,
               <br />
-              직접 만든 실서비스 {projects.filter((p) => p.type === "company").length}개
+              직접 만든 실서비스 {projects.filter((p) => p.type === "company" && !p.app).length}개
             </h2>
             <p>React · Next.js · TypeScript</p>
           </div>

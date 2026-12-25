@@ -11,12 +11,12 @@ export const project: ProjectEntry = {
   description:
     "어린이·청소년 대상 해외 유학(미국·캐나다·영국·필리핀·뉴질랜드) 신청·결제 플랫폼입니다. 카카오·네이버 소셜 로그인, PayApp 간편결제, 결제 후 6개 섹션 신청서 작성, 어드민 검토까지 풀스택으로 구현했습니다.",
   tags: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PayApp", "Tailwind 4"],
-  gifImage: "/detail__main/page3imgs/youhak_main.png",
+  gifImage: "/detail__main/page3imgs/site_y_home.webp",
   github: "https://github.com/bp4sp4/KorhrdStudyAbroad",
   demo: "https://www.hanyouhak.com/",
   detail: {
     period: "2026. 03.25 ~ 2026. 03.30",
-    mainImage: "/detail__main/page3imgs/youhak_main.png",
+    mainImage: "/detail__main/page3imgs/site_y_home.webp",
     images: [
       "/detail__main/page3imgs/youhak_main.png",
       "/detail__main/page3imgs/youhak_home.png",

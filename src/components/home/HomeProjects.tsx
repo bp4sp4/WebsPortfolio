@@ -59,16 +59,17 @@ function FeatureStory({ p, no, desktop }: { p: Project; no: number; desktop: boo
       const q = gsap.utils.selector(rootRef);
 
       if (!desktop) {
-        // 모바일: 고정 없이 문장이 읽는 위치를 따라 켜지고, 화면은 떠오른다
+        // 모바일: 고정 없이 문장이 화면에 들어오면 한 번 켜진다 (스크롤을 멈춰도 흐린 채로 남지 않게)
         gsap.fromTo(
           q("[data-sw]"),
           { opacity: 0.12, filter: "blur(6px)" },
           {
             opacity: 1,
             filter: "blur(0px)",
-            stagger: 0.1,
-            ease: "none",
-            scrollTrigger: { trigger: q("[data-problem]")[0], start: "top 80%", end: "bottom 45%", scrub: true },
+            duration: 0.5,
+            stagger: 0.04,
+            ease: "power2.out",
+            scrollTrigger: { trigger: q("[data-problem]")[0], start: "top 80%", once: true },
           }
         );
         return;

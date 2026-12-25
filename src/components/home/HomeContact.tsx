@@ -3,7 +3,7 @@
 import { Fragment, useRef, useState } from "react";
 import { projects } from "@/data/data";
 import { contactInfo } from "@/data/profile";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import s from "@/styles/home.module.css";
 import { reduceMotion, useGoTo } from "./useHomeMotion";
 
@@ -43,22 +43,25 @@ export default function HomeContact() {
           { scale: 1, opacity: 0.45, ease: "none", scrollTrigger: { ...grow } }
         );
 
-        // ② 화면을 다 채우면 잠깐 고정되고 제목 → 버튼이 켜진다
+        // ② 카드가 거의 다 펼쳐지면 제목 → 이메일이 한 번 켜진다.
+        //    스크롤 위치에 묶지 않아서(scrub X) 중간에 멈춰도 제목 · 연락처가 흐린 채로 남지 않는다
         gsap
-          .timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: "top top",
-              end: "+=70%",
-              pin: stageRef.current,
-              scrub: 0.6,
-              refreshPriority: -1,
-            },
-          })
-          .fromTo(q("[data-cw]"), { opacity: 0.15, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", stagger: 0.08, duration: 0.7 }, 0)
-          .fromTo(q("[data-cta-foot]"), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4 }, 0.5)
-          .to({}, { duration: 0.2 });
+          .timeline({ scrollTrigger: { trigger: rootRef.current, start: "top 35%", once: true, refreshPriority: -1 } })
+          .fromTo(
+            q("[data-cw]"),
+            { opacity: 0.15, filter: "blur(8px)" },
+            { opacity: 1, filter: "blur(0px)", duration: 0.5, stagger: 0.05, ease: "power2.out" }
+          )
+          .fromTo(q("[data-cta-foot]"), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" }, 0.3);
+
+        // ③ 화면을 다 채운 카드는 잠깐 고정된다 (마지막 장면을 한 번 더 보여주는 여백)
+        ScrollTrigger.create({
+          trigger: rootRef.current,
+          start: "top top",
+          end: "+=30%",
+          pin: stageRef.current,
+          refreshPriority: -1,
+        });
       });
     },
     { scope: rootRef }

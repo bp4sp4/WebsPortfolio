@@ -11,12 +11,12 @@ export const project: ProjectEntry = {
   description:
     "정책자금·투자유치·창업 컨설팅 서비스를 소개하는 마케팅 사이트와 사내 상담 관리 어드민을 하나의 Next.js 플랫폼으로 통합했습니다. 광고 채널별 상담 유입 추적부터 이메일 자동 알림, 역할 기반 어드민까지 비즈니스 운영 전반을 디지털화했습니다.",
   tags: ["Next.js 16", "TypeScript", "Tailwind CSS 4", "Supabase", "GSAP"],
-  gifImage: "/detail__main/page3imgs/baro_main.png",
+  gifImage: "/detail__main/page3imgs/site_c_home.webp",
   github: "https://github.com/bp4sp4/BaroCompany",
   demo: "https://xn--ok0bx6qu3cv5m.com/",
   detail: {
     period: "2025. 12.19 ~ 2026. 01.21",
-    mainImage: "/detail__main/page3imgs/baro_main.png",
+    mainImage: "/detail__main/page3imgs/site_c_home.webp",
     images: [
       "/detail__main/page3imgs/baro_main.png",
       "/detail__main/page3imgs/baro_02.png",

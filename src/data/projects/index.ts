@@ -17,10 +17,12 @@ import { project as hanpyungsaengEdu } from "./hanpyungsaeng-edu";
 import { project as baroCompany } from "./BaroCompany";
 import { project as eduvisors } from "./Eduvisors";
 import { project as baroemp } from "./baroemp";
+import { project as baroapp } from "./baroapp";
 
 const allProjects: ProjectEntry[] = [
   korhrdOffice,
   baroemp,
+  baroapp,
   hanpyeongLms,
   hanpyungsaengEdu,
   baroCompany,
@@ -45,6 +47,7 @@ export const projects = allProjects.map((p) => ({
   cover: p.detail?.mainImage ?? p.gifImage,
   // 모바일 화면: goals 안 "mobile" 그룹의 첫 장 (홈에서 브라우저 위에 폰으로 겹쳐 보여준다)
   mobileImage: p.detail?.goals.flatMap((g) => g.groups ?? []).find((g) => g.layout === "mobile")?.shots[0]?.src,
+  app: p.app ?? false,
   badge: p.badge,
   tint: p.tint,
   story: p.story,
