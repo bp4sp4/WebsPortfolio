@@ -16,7 +16,7 @@ export const developerInfo = {
 export const experiences = [
   {
     date: "2025. 04 — 현재 재직 중",
-    info: "한평생그룹 개발본부 프론트엔드 개발자",
+    info: "한평생그룹 개발본부 웹 개발자 (팀장)",
     type: "work" as const,
     icon: "fas fa-briefcase",
     current: true,
@@ -101,7 +101,7 @@ export const contactInfo = {
   email: "bp4sp4@naver.com",
   tagline: "사용자 입장에서 먼저 테스트하는 개발자를 찾으신다면",
   description: [
-    "QA 테스터로 시작한 프론트엔드 개발자 박상훈입니다.",
+    "QA 테스터로 시작한 웹 개발자 박상훈입니다.",
     "배포 전에 사용자보다 먼저 겪어보는 습관은 그때 생겼습니다.",
     "지금은 한평생그룹에서 웹 디자이너와 2인 팀으로 ERP·취업 플랫폼·LMS 등 6개 서비스를 만들고 운영합니다.",
   ],
@@ -199,7 +199,7 @@ export const career = [
     year: "2025",
     chapter: "지금",
     org: "한평생그룹",
-    role: "개발본부 · 프론트엔드 개발자",
+    role: "개발본부 · 웹 개발자 (팀장)",
     period: "2025.04 — 재직 중",
     current: true,
     points: [
